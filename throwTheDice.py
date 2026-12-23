@@ -1,4 +1,13 @@
 from random import randint
+
+def reached(milestone):
+	"""Tell the arcade the player got this far; does nothing anywhere else."""
+	try:
+		import js, json
+		js.takArcade(json.dumps({"kind": "reached", "milestone": milestone}))
+	except Exception:
+		pass
+
 class Dice(object):
 	
 	def __init__(self):
@@ -15,6 +24,7 @@ next = input("> ").lower()
 	
 if next == "once":
 	print(myDice.rollDice())
+	reached("first-roll")
 	
 elif next == "hundred":
 	times = []
@@ -48,6 +58,8 @@ elif next == "hundred":
 	print("There were %d fours" % fours)
 	print("There were %d fives" % fives)
 	print("There were %d sixes" % sixes)
+	reached("first-roll")
+	reached("hundred-rolls")
 	
 else:
 	print("That wasn't an option silly! Try ONCE or HUNDRED.")
